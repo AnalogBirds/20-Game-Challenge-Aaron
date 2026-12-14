@@ -1,6 +1,7 @@
 --add two player mode
 
 function _init()
+    poke(0x5f2d,0x1)
     test = 0
     start_dy = {-2,-1,1,2}
     ai_offset = rnd(10)-5
@@ -34,6 +35,8 @@ function _init()
         dy = rnd(start_dy),
     }
 
+    music(0,250)
+
 end
 
 function _update()
@@ -42,18 +45,24 @@ function _update()
         ai_move(blue)
         ball_move()
         ball_score()
-    elseif play == false then
-        if btnp() > 0 then
-            play = true
-        end
     end
+
+    if stat(31) == " " then
+        play = not play
+    end
+
 end
 
 function _draw()
-    cls()
-    print(red.score, 2, 2, red.c)
-    print(blue.score, 120, 2, blue.c)
-    rectfill(red.x,red.y,red.x+red.w,red.y+red.h,red.c)
-    rectfill(blue.x,blue.y,blue.x+blue.w,blue.y+blue.h,blue.c)
-    circfill(ball.x,ball.y,ball.r,ball.c)
+    cls( )
+    if play == true then
+        print(red.score, 2, 2, red.c)
+        print(blue.score, 120, 2, blue.c)
+        rectfill(red.x,red.y,red.x+red.w,red.y+red.h,red.c)
+        rectfill(blue.x,blue.y,blue.x+blue.w,blue.y+blue.h,blue.c)
+        circfill(ball.x,ball.y,ball.r,ball.c)
+    elseif play == false then
+        print("press the spacebar", 27, 55)
+        print("to start/stop",37, 62)
+    end
 end
